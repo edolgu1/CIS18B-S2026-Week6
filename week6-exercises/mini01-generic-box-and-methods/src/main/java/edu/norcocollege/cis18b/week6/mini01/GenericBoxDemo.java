@@ -11,6 +11,17 @@ public class GenericBoxDemo {
         return values.get(0);
     }
 
+    // Extension Challenge
+    public static <T> T last(List<T> value)
+    {
+        if (value == null || value.isEmpty())
+        {
+            throw new IllegalArgumentException("pass must contain an item.\n");
+        }
+
+        return value.getLast();
+    }
+
     public static void main(String[] args) {
         Box<String> labelBox = new Box<>();
         labelBox.set("CIS-18B");
@@ -25,5 +36,12 @@ public class GenericBoxDemo {
         System.out.println("Units: " + unitsBox.get());
         System.out.println("First student: " + firstStudent);
         System.out.println("First score: " + firstScore);
+
+        // Extension Challenge
+        String lastStudent = last(List.of("Ada", "Grace", "Margaret"));
+        Integer lastScore = last(List.of(98, 91, 87));
+
+        System.out.printlln("Last student: " + lastStudent);
+        System.out.println("Last Score: " + lastScore);
     }
 }
